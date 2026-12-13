@@ -237,6 +237,18 @@ The goal is simple: provide an organized coding workspace using tools that are l
 - [ ] Additional Linux distribution support
 - [ ] Automated compatibility testing
 
+## Uninstallation
+
+To uninstall Terminal IDE, navigate to the repository directory and run:
+
+```bash
+bash uninstall.sh
+```
+
+The uninstaller removes the IDE configuration and restores previous configuration files where backups are available. Installed dependencies, project files and Vim history are preserved.
+
+Save your work and close active IDE sessions before uninstalling.
+
 ## Contributing
 
 Contributions, bug reports and feature suggestions are welcome.
