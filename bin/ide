@@ -1,0 +1,75 @@
+#!/bin/bash
+
+set -e
+
+PROJECT=$(realpath "${1:-$PWD}")
+NAME=$(basename "$PROJECT")
+SESSION="ide-${NAME//./_}"
+
+if [ ! -d "$PROJECT" ]; then
+    echo "Project directory does not exist"
+    exit 1
+fi
+
+# Reconnect if the workspace already exists
+if tmux has-session -t "=$SESSION" 2>/dev/null; then
+    if [ -n "$TMUX" ]; then
+        tmux switch-client -t "=$SESSION"
+    else
+        tmux attach-session -t "=$SESSION"
+    fi
+    exit 0
+fi
+
+# Create the main editor pane
+EDITOR=$(tmux new-session \
+    -d \
+    -s "$SESSION" \
+    -n "workspace" \
+    -x "$(tput cols)" \
+    -y "$(tput lines)" \
+    -c "$PROJECT" \
+    -P -F '#{pane_id}')
+
+# Create the explorer on the left
+EXPLORER=$(tmux split-window \
+    -h -b -l 20% \
+    -t "$EDITOR" \
+    -c "$PROJECT" \
+    -P -F '#{pane_id}')
+
+# Create terminal below explorer
+TERMINAL=$(tmux split-window \
+    -v -l 40% \
+    -t "$EXPLORER" \
+    -c "$PROJECT" \
+    -P -F '#{pane_id}')
+
+# Launch Vim
+tmux send-keys -t "$EDITOR" 'vim' C-m
+
+# Launch ranger with editor pane reference
+tmux send-keys -t "$EXPLORER" \
+    "IDE_EDITOR_PANE=$EDITOR ranger" C-m
+
+# Enable mouse support
+tmux set-option -t "$SESSION" mouse on
+
+# Set pane titles
+tmux select-pane -t "$EDITOR" -T "EDITOR"
+tmux select-pane -t "$EXPLORER" -T "EXPLORER"
+tmux select-pane -t "$TERMINAL" -T "TERMINAL"
+
+# Display pane titles
+tmux set-option -w -t "$SESSION" pane-border-status top
+
+# Focus explorer
+tmux select-pane -t "$EXPLORER"
+
+# Open workspace
+if [ -n "$TMUX" ]; then
+    tmux switch-client -t "=$SESSION"
+else
+    tmux attach-session -t "=$SESSION"
+fi
+

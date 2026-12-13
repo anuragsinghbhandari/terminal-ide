@@ -1,0 +1,32 @@
+syntax on
+filetype plugin indent on
+
+let mapleader = " "
+
+inoremap jk <Esc>
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+nnoremap <leader>x :wq<CR>
+
+set number
+set relativenumber
+set hidden
+set mouse=a
+set cursorline
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set autoindent
+set smartindent
+set ignorecase
+set smartcase
+set wildmenu
+set showcmd
+set laststatus=2
+
+set directory^=$HOME/.vim/swap//
+set backupdir^=$HOME/.vim/backup//
+
+set undodir=$HOME/.vim/undo//
+set undofile
+
