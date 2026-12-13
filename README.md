@@ -8,23 +8,7 @@ No graphical desktop. No Electron. No Neovim required.
 
 ## Preview
 
-```text
-┌──────────────────┬─────────────────────────────────┐
-│ EXPLORER         │ EDITOR                          │
-│                  │                                 │
-│ project/         │ 1  using System;                │
-│ ├── src/         │ 2                               │
-│ ├── tests/       │ 3  class Program                │
-│ └── Program.cs   │ 4  {                            │
-│                  │ 5      static void Main()       │
-├──────────────────┤ 6      {                        │
-│ TERMINAL         │ 7          // Your code         │
-│                  │ 8      }                        │
-│ $ dotnet run     │ 9  }                            │
-│ Hello World!     │                                 │
-│ $                │                                 │
-└──────────────────┴─────────────────────────────────┘
-```
+![Terminal IDE Preview](screenshots/preview.png)
 
 ## Features
 
